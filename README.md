@@ -23,17 +23,29 @@ Trama is not meant to be used as is: generate your own theme from it, then custo
 
 ## Generate your theme
 
-```bash
-# 1. Build Trama once: the generator needs node_modules/ and dist/ to exist.
-cd web/themes/custom/trama && npm install && npm run build && cd -
+Trama is only needed while generating. Clone it into the site, generate your theme, then remove the clone: the generated theme is independent.
 
-# 2. Generate (path relative to web/).
+```bash
+# 1. Clone a tagged release into the site (from the project root).
+git clone --branch 1.0.0 --depth 1 https://github.com/tinyrex-digital-evolution-partner/trama.git web/themes/custom/trama
+
+# 2. Build Trama once: the generator needs node_modules/ and dist/ to exist.
+(cd web/themes/custom/trama && npm install && npm run build)
+
+# 3. Generate (path relative to web/).
 vendor/bin/dr generate-theme mytheme --name="My theme" --starterkit=trama --path=themes/custom
 
-# 3. Build and enable the new theme.
-cd web/themes/custom/mytheme && npm install && npm run build && cd -
+# 4. Remove the clone, then build and enable the new theme.
+rm -rf web/themes/custom/trama
+(cd web/themes/custom/mytheme && npm install && npm run build)
 drush theme:enable mytheme && drush config:set system.theme default mytheme -y && drush cr
 ```
+
+With DDEV, prefix the commands with `ddev exec` (the generator runs inside the container). With Mutagen, `ddev mutagen sync` makes the generated files appear on the host.
+
+## Updating a generated theme
+
+Generated themes do not receive Trama updates automatically. Compare `generator: trama:<version>` in your info file with [CHANGELOG.md](CHANGELOG.md) and port the changes you need by hand. Improvements made in a generated theme that are generic belong in Trama: open a pull request here.
 
 The generator renames everything: `trama` becomes `mytheme` in file names, the PHP namespace, component includes (`mytheme:button`), the library names and the icon pack. It also removes `hidden: true` and records the source as `generator: trama:1.0.0`.
 
