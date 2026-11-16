@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * Grid component. Mobile: one column, then the chosen number.
+ */
+#}
+{% set grid = html_cva(
+  base: 'grid grid-cols-1',
+  variants: {
+    columns: {
+      '1': '',
+      '2': 'md:grid-cols-2',
+      '3': 'md:grid-cols-2 lg:grid-cols-3',
+      '4': 'sm:grid-cols-2 lg:grid-cols-4',
+    },
+    gap: {
+      sm: 'gap-4',
+      md: 'gap-6 lg:gap-8',
+      lg: 'gap-8 lg:gap-12',
+    },
+  }
+) %}
+{% set attributes = attributes.addClass(grid.apply({ columns: columns|default('3'), gap: gap|default('md') })) %}
+{% if reveal %}
+  {% set attributes = attributes.setAttribute('data-motion', 'reveal') %}
+{% endif %}
+<div{{ attributes }}>
+  {% block items %}{{ items }}{% endblock %}
+</div>

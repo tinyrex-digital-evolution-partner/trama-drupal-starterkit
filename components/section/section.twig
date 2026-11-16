@@ -1,0 +1,44 @@
+{#
+/**
+ * @file
+ * Section component.
+ *
+ * theme: dark sets data-theme="dark": semantic tokens switch, no extra classes.
+ * reveal: data-motion="reveal", animated by the motion library (public pages
+ * only). Without JS the content is simply visible.
+ */
+#}
+{% set section = html_cva(
+  base: 'w-full bg-surface text-text',
+  variants: {
+    spacing: {
+      none: '',
+      sm: 'py-section-sm',
+      md: 'py-section',
+    },
+    background: {
+      surface: '',
+      alt: 'bg-surface-alt',
+    },
+  }
+) %}
+{% set attributes = attributes.addClass(section.apply({
+  spacing: spacing|default('md'),
+  background: background|default('surface'),
+})) %}
+{% if theme == 'dark' %}
+  {% set attributes = attributes.setAttribute('data-theme', 'dark') %}
+{% endif %}
+{% if anchor %}
+  {% set attributes = attributes.setAttribute('id', anchor) %}
+{% endif %}
+{% if reveal %}
+  {% set attributes = attributes.setAttribute('data-motion', 'reveal') %}
+{% endif %}
+<section{{ attributes }}>
+  {% include 'trama:container' with {
+    width: width|default('content'),
+    gutter: width != 'full',
+    content: content,
+  } only %}
+</section>

@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * Trama: block wrapper.
+ *
+ * `contained` (ThemeHooks::preprocessBlock): page chrome blocks on full-bleed
+ * pages get the content container.
+ */
+#}
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+{%
+  set container_classes = contained ? ['mx-auto', 'w-full', 'max-w-content', 'px-gutter', 'pt-6'] : []
+%}
+<div{{ attributes.addClass(classes, container_classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes.addClass('mb-4', 'type-eyebrow', 'text-muted') }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>

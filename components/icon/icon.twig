@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Icon component: wraps the core Icon API (pack defined in the theme
+ * .icons.yml). Decorative unless a label is given.
+ */
+#}
+{% set sizes = { sm: 16, md: 24, lg: 32, xl: 48 } %}
+<span{{ attributes.addClass('inline-flex') }}>
+  {{ icon('trama', name, { size: sizes[size|default('md')], alt: label|default('') }) }}
+</span>

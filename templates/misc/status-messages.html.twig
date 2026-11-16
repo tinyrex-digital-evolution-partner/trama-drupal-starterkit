@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Trama: status messages. Icon per type, close button (src/js/lib/messages.js),
+ * core roles kept (contentinfo + alert for errors). Classes shared with
+ * messages created in JS (src/css/drupal/messages.css).
+ */
+#}
+{% set icons = { status: 'check-circle', warning: 'alert-triangle', error: 'alert-circle' } %}
+<div data-drupal-messages class="flex flex-col gap-3">
+  {% for type, messages in message_list %}
+    <div role="contentinfo" aria-label="{{ status_headings[type] }}" data-drupal-message-type="{{ type }}"{{ attributes|without('role', 'aria-label').addClass('messages', 'messages--' ~ type) }}>
+      <span class="messages__icon">{{ icon('trama', icons[type] ?? 'info', { size: 20 }) }}</span>
+      <div class="messages__content">
+        {% if type == 'error' %}
+          <div role="alert">
+        {% endif %}
+        {% if status_headings[type] %}
+          <h2 class="visually-hidden">{{ status_headings[type] }}</h2>
+        {% endif %}
+        {% if messages|length > 1 %}
+          <ul class="messages__list">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          {{ messages|first }}
+        {% endif %}
+        {% if type == 'error' %}
+          </div>
+        {% endif %}
+      </div>
+      <button type="button" class="messages__close" data-messages-close aria-label="{{ 'Close message'|t }}">
+        {{ icon('trama', 'close', { size: 18 }) }}
+      </button>
+    </div>
+  {% endfor %}
+</div>

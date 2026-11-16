@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Trama: site branding (logo, name, slogan).
+ *
+ * The logo is decorative (alt="") when the site name is printed next to it;
+ * otherwise the link gets an accessible "Home" label.
+ */
+#}
+{% extends 'block.html.twig' %}
+
+{% block content %}
+  <a href="{{ path('<front>') }}" rel="home" class="inline-flex items-center gap-3 text-heading no-underline hover:text-heading">
+    {% if site_logo %}
+      <img src="{{ site_logo }}" alt="" class="h-9 w-auto" fetchpriority="high">
+    {% endif %}
+    {% if site_name %}
+      <span class="type-h5">{{ site_name }}</span>
+    {% else %}
+      <span class="visually-hidden">{{ 'Home'|t }}</span>
+    {% endif %}
+  </a>
+  {% if site_slogan %}
+    <p class="mt-1 type-small text-muted">{{ site_slogan }}</p>
+  {% endif %}
+{% endblock %}

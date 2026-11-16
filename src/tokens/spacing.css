@@ -1,0 +1,22 @@
+/**
+ * Spacing and layout widths.
+ *
+ * Utilities: px-gutter, py-section, gap-stack, max-w-content…
+ */
+
+@theme {
+  --spacing: 0.25rem;
+
+  /* Horizontal page padding. */
+  --spacing-gutter: clamp(1rem, 0.4rem + 3vw, 3rem);
+  /* Vertical space between page sections. */
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 9rem);
+  --spacing-section-sm: clamp(2.5rem, 1.75rem + 3vw, 5rem);
+  /* Default vertical rhythm between blocks of content. */
+  --spacing-stack: clamp(1.25rem, 1rem + 1vw, 2rem);
+
+  /* Max widths (max-w-*). */
+  --container-prose: 42rem;
+  --container-content: 80rem;
+  --container-wide: 120rem;
+}

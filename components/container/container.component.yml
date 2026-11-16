@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Container
+description: 'Centers the content with a max width and the page side padding.'
+group: Layout
+status: stable
+props:
+  type: object
+  properties:
+    width:
+      type: string
+      title: 'Max width'
+      enum: [prose, content, wide, full]
+      meta:enum:
+        prose: 'Text (narrow)'
+        content: Content
+        wide: Wide
+        full: 'Full width'
+      examples: [content]
+    gutter:
+      type: boolean
+      title: 'Side padding'
+      examples: [true]
+slots:
+  content:
+    title: Content

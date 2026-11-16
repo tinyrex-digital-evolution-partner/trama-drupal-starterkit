@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Trama: document skeleton.
+ *
+ * MUST keep page_top, page_bottom and the four placeholders (head, css, js,
+ * js-bottom): without them toolbar and assets disappear.
+ *
+ * - data-theme="light": semantic tokens; a section can switch to "dark".
+ * - main.js adds the `js` class to <html> when JavaScript runs.
+ * - Skip link: visible on keyboard focus.
+ */
+#}
+<!DOCTYPE html>
+<html{{ html_attributes.setAttribute('data-theme', 'light') }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes }}>
+    <a href="#main-content" class="sr-only z-50 rounded-control bg-accent px-4 py-2 font-semibold text-accent-contrast no-underline focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:text-accent-contrast">
+      {{ 'Skip to main content'|t }}
+    </a>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

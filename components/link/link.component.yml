@@ -1,0 +1,31 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Link
+description: 'Text link, with optional arrow or external indicator.'
+group: Base
+status: stable
+props:
+  type: object
+  required: [label, url]
+  properties:
+    label:
+      type: string
+      title: Label
+      examples: ['Read the story']
+    url:
+      type: string
+      title: Link
+      format: uri-reference
+      examples: ['/about']
+    style:
+      type: string
+      title: Style
+      enum: [default, arrow, subtle]
+      meta:enum:
+        default: Underlined
+        arrow: 'With arrow'
+        subtle: Subtle
+      examples: [default]
+    external:
+      type: boolean
+      title: 'Open in a new tab'
+      examples: [false]

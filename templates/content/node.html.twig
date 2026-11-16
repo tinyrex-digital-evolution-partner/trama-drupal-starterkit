@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Trama: node, default template.
+ *
+ * Full view: the node owns its container (node routes are full-bleed, see
+ * ThemeHooks). Author and date only when "Display author and date" is on.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+  ]
+%}
+{% set full = view_mode == 'full' %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label and not full %}
+    <h2{{ title_attributes.addClass('type-h3') }}>
+      <a href="{{ url }}" rel="bookmark" class="text-heading no-underline hover:underline hover:underline-offset-4">{{ label }}</a>
+    </h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  <div class="{{ full ? 'mx-auto w-full max-w-content px-gutter pt-6 pb-section-sm' }}">
+    {% if display_submitted %}
+      <p class="mb-8 flex items-center gap-3 type-small text-muted">
+        {{ author_picture }}
+        <span{{ author_attributes }}>
+          {% trans %}Submitted by {{ author_name }} on {{ date }}{% endtrans %}
+        </span>
+      </p>
+    {% endif %}
+    <div{{ content_attributes.addClass('node__content', 'flex', 'flex-col', 'gap-stack') }}>
+      {{ content }}
+    </div>
+  </div>
+</article>

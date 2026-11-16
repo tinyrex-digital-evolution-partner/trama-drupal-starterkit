@@ -1,0 +1,23 @@
+/**
+ * Main stylesheet (library <theme>/global). Entry: src/js/main.js.
+ */
+
+@import 'tailwindcss' source(none);
+
+@import '../fonts/fonts.css';
+@import '../tokens/index.css';
+
+@import './base/typography.css';
+@import './base/elements.css';
+@import './base/rich-text.css';
+@import './base/media.css';
+
+@import './drupal/forms.css';
+@import './drupal/messages.css';
+@import './drupal/system.css';
+@import './drupal/language-switcher.css';
+
+/* Explicit sources: Tailwind generates only the classes found here. */
+@source '../../templates';
+@source '../../components';
+@source '../js';

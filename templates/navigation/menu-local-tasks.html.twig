@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Trama: editor tabs (View / Edit / Delete…). Discreet, aligned with the
+ * content; items keep core's menu-local-task.html.twig markup.
+ */
+#}
+{% set tab_classes = 'flex flex-wrap gap-1 border-b border-border type-small [&_a]:-mb-px [&_a]:inline-flex [&_a]:border-b-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-2 [&_a]:text-muted [&_a]:no-underline [&_a:hover]:text-heading [&_a.is-active]:border-accent [&_a.is-active]:font-semibold [&_a.is-active]:text-heading' %}
+{% if primary %}
+  <h2 class="visually-hidden">{{ 'Primary tabs'|t }}</h2>
+  <ul class="tabs tabs--primary {{ tab_classes }}">{{ primary }}</ul>
+{% endif %}
+{% if secondary %}
+  <h2 class="visually-hidden">{{ 'Secondary tabs'|t }}</h2>
+  <ul class="tabs tabs--secondary mt-2 {{ tab_classes }}">{{ secondary }}</ul>
+{% endif %}

@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Trama: breadcrumb. Icon separators, the last item is the current page and
+ * not a link.
+ */
+#}
+{% if breadcrumb %}
+  <nav aria-labelledby="system-breadcrumb" class="type-small">
+    <h2 id="system-breadcrumb" class="visually-hidden">{{ 'Breadcrumb'|t }}</h2>
+    <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-muted">
+      {% for item in breadcrumb %}
+        <li class="inline-flex items-center gap-1.5">
+          {% if not loop.first %}
+            <span class="text-border-strong">{{ icon('trama', 'chevron-right', { size: 14 }) }}</span>
+          {% endif %}
+          {% if item.url and not loop.last %}
+            <a href="{{ item.url }}" class="text-muted no-underline hover:text-heading hover:underline hover:underline-offset-4">{{ item.text }}</a>
+          {% elseif loop.last %}
+            <span aria-current="page" class="text-heading">{{ item.text }}</span>
+          {% else %}
+            <span>{{ item.text }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

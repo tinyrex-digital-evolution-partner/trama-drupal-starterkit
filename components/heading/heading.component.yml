@@ -1,0 +1,52 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Heading
+description: 'Title. The HTML level (h1–h6) and the look are independent.'
+group: Base
+status: stable
+props:
+  type: object
+  required: [text]
+  properties:
+    text:
+      type: string
+      title: Text
+      examples: ['A clear and simple title']
+    eyebrow:
+      type: string
+      title: 'Eyebrow (small text above)'
+      examples: ['Section']
+    heading_level:
+      type: string
+      title: 'HTML level'
+      description: 'Only one h1 per page.'
+      enum: [h1, h2, h3, h4, h5, h6]
+      meta:enum:
+        h1: 'H1'
+        h2: 'H2'
+        h3: 'H3'
+        h4: 'H4'
+        h5: 'H5'
+        h6: 'H6'
+      examples: [h2]
+    style:
+      type: string
+      title: Look
+      enum: [auto, display, h1, h2, h3, h4, h5, h6]
+      meta:enum:
+        auto: 'Same as the level'
+        display: Display
+        h1: 'Like H1'
+        h2: 'Like H2'
+        h3: 'Like H3'
+        h4: 'Like H4'
+        h5: 'Like H5'
+        h6: 'Like H6'
+      examples: [auto]
+    align:
+      type: string
+      title: Alignment
+      enum: [start, center]
+      meta:enum:
+        start: Left
+        center: Center
+      examples: [start]

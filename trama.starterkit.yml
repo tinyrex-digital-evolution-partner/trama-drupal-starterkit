@@ -1,0 +1,19 @@
+# Starterkit configuration for `vendor/bin/dr generate-theme --starterkit=trama`.
+# - `ignore` REPLACES core's defaults: keep /*.starterkit.yml in the list.
+# - Folders need a /** glob (a bare folder path does not exclude its files).
+# - Every pattern must match at least one file when generating: run
+#   npm install and npm run build first.
+ignore:
+  - '/*.starterkit.yml'
+  - '/node_modules/**'
+  - '/node_modules/.package-lock.json'
+  - '/node_modules/.bin/*'
+  - '/dist/**'
+  - '/CHANGELOG.md'
+no_edit: []
+no_rename: []
+# Merged into the generated info file (the generator otherwise resets
+# core_version_requirement to ^<major>).
+info:
+  version: 1.0.0
+  core_version_requirement: ^11.4

@@ -1,0 +1,45 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Icon
+description: 'SVG icon from the theme icon pack (inline, takes the text color).'
+group: Base
+status: stable
+props:
+  type: object
+  required: [name]
+  properties:
+    name:
+      type: string
+      title: Icon
+      enum: [arrow-right, arrow-left, chevron-right, chevron-left, chevron-down, close, menu, plus, minus, search, external, download, info, check-circle, alert-triangle, alert-circle]
+      meta:enum:
+        arrow-right: 'Arrow right'
+        arrow-left: 'Arrow left'
+        chevron-right: 'Chevron right'
+        chevron-left: 'Chevron left'
+        chevron-down: 'Chevron down'
+        close: Close
+        menu: Menu
+        plus: Plus
+        minus: Minus
+        search: Search
+        external: 'External link'
+        download: Download
+        info: Info
+        check-circle: Check
+        alert-triangle: Warning
+        alert-circle: Alert
+      examples: [arrow-right]
+    size:
+      type: string
+      title: Size
+      enum: [sm, md, lg, xl]
+      meta:enum:
+        sm: 'Small (16px)'
+        md: 'Medium (24px)'
+        lg: 'Large (32px)'
+        xl: 'Extra large (48px)'
+      examples: [md]
+    label:
+      type: string
+      title: 'Accessible label'
+      description: 'Leave empty if the icon is decorative.'

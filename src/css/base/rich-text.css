@@ -1,0 +1,91 @@
+/**
+ * Content written in the editor (text fields, `text` component, CKEditor).
+ * Reuses the typography roles: one source for the site and the editor.
+ */
+
+@layer components {
+  .rich-text,
+  .ck-content {
+    & > * + * {
+      margin-block-start: 1em;
+    }
+
+    & :is(h2, h3, h4, h5, h6) {
+      margin-block-start: 1.6em;
+    }
+
+    & :is(h2, h3, h4, h5, h6) + * {
+      margin-block-start: 0.6em;
+    }
+
+    & > :first-child {
+      margin-block-start: 0;
+    }
+
+    & h2 {
+      @apply type-h2;
+    }
+    & h3 {
+      @apply type-h3;
+    }
+    & h4 {
+      @apply type-h4;
+    }
+    & h5 {
+      @apply type-h5;
+    }
+    & h6 {
+      @apply type-h6;
+    }
+
+    & a {
+      @apply text-link underline decoration-1 underline-offset-[0.2em];
+    }
+
+    & ul {
+      list-style: disc;
+      padding-inline-start: 1.25em;
+    }
+
+    & ol {
+      list-style: decimal;
+      padding-inline-start: 1.25em;
+    }
+
+    & li + li {
+      margin-block-start: 0.4em;
+    }
+
+    & li::marker {
+      color: var(--color-accent);
+    }
+
+    & blockquote {
+      @apply border-s-2 border-accent ps-6 type-lead text-heading;
+    }
+
+    & figure figcaption {
+      @apply mt-2 type-small text-muted;
+    }
+
+    & img {
+      border-radius: var(--radius-card);
+    }
+
+    & table {
+      @apply w-full border-collapse type-small;
+    }
+
+    & :is(th, td) {
+      @apply border-b border-border px-3 py-2 text-start;
+    }
+
+    & th {
+      @apply font-semibold text-heading;
+    }
+  }
+
+  .ck-content {
+    @apply type-body text-text;
+  }
+}

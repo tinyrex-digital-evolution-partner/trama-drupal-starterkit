@@ -1,0 +1,35 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Grid
+description: 'Responsive columns for repeated items (cards, images…).'
+group: Layout
+status: stable
+props:
+  type: object
+  properties:
+    columns:
+      type: string
+      title: 'Columns on desktop'
+      enum: ['1', '2', '3', '4']
+      meta:enum:
+        '1': '1'
+        '2': '2'
+        '3': '3'
+        '4': '4'
+      examples: ['3']
+    gap:
+      type: string
+      title: 'Space between items'
+      enum: [sm, md, lg]
+      meta:enum:
+        sm: Small
+        md: Normal
+        lg: Large
+      examples: [md]
+    reveal:
+      type: boolean
+      title: 'Reveal items on scroll'
+      description: 'Animated on the public site only, never in the editor.'
+      examples: [false]
+slots:
+  items:
+    title: Items

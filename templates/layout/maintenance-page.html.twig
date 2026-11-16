@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Trama: maintenance page (site offline, updates).
+ */
+#}
+<div class="flex min-h-svh flex-col items-center justify-center gap-12 bg-surface px-gutter py-section text-center">
+  {% if logo or site_name %}
+    <a href="{{ front_page }}" rel="home" class="inline-flex flex-col items-center gap-4 text-heading no-underline hover:text-heading">
+      {% if logo %}
+        <img src="{{ logo }}" alt="" class="h-12 w-auto">
+      {% endif %}
+      {% if site_name %}
+        <span class="type-h5">{{ site_name }}</span>
+      {% endif %}
+    </a>
+  {% endif %}
+  <main id="main-content" class="flex max-w-prose flex-col items-center gap-6">
+    {% if title %}
+      <h1 class="type-h2">{{ title }}</h1>
+    {% endif %}
+    {{ page.highlighted }}
+    <div class="rich-text type-lead text-muted">
+      {{ page.content }}
+    </div>
+  </main>
+</div>

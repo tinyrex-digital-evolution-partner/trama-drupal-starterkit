@@ -1,0 +1,52 @@
+{#
+/**
+ * @file
+ * Button component.
+ *
+ * Renders <a> when `url` is set, <button> otherwise. Form submits reuse it
+ * (input--submit.html.twig) by passing their own `attributes` (type, name,
+ * value): the <button> keeps them, so Form API works as with <input>.
+ */
+#}
+{% set button = html_cva(
+  base: 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-control font-semibold no-underline transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+  variants: {
+    variant: {
+      primary: 'bg-accent text-accent-contrast hover:bg-accent-hover hover:text-accent-contrast',
+      secondary: 'border border-current text-heading hover:bg-surface-alt hover:text-heading',
+      ghost: 'px-0 text-link hover:text-link-hover hover:underline hover:underline-offset-4',
+    },
+    size: {
+      sm: 'min-h-9 px-3.5 py-1.5 type-small',
+      md: 'min-h-11 px-5 py-2.5',
+      lg: 'min-h-14 px-7 py-3 type-lead',
+    },
+    width: {
+      full: 'w-full',
+      auto: '',
+    },
+  }
+) %}
+{% set classes = button.apply({
+  variant: variant|default('primary'),
+  size: size|default('md'),
+  width: full_width ? 'full' : 'auto',
+}) %}
+{% set icon_markup = icon is not empty and icon != 'none'
+  ? icon('trama', icon, { size: size == 'lg' ? 24 : 20 })
+  : null %}
+
+{% set content %}
+  {% if icon_markup and icon_position == 'start' %}{{ icon_markup }}{% endif %}
+  <span>{{ label }}</span>
+  {% if icon_markup and icon_position != 'start' %}{{ icon_markup }}{% endif %}
+{% endset %}
+
+{% if url %}
+  <a{{ attributes.addClass(classes) }} href="{{ url }}">{{ content }}</a>
+{% else %}
+  {% if not attributes.hasAttribute('type') %}
+    {% set attributes = attributes.setAttribute('type', 'button') %}
+  {% endif %}
+  <button{{ attributes.addClass(classes) }}>{{ content }}</button>
+{% endif %}

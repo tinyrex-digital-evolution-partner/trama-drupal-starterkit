@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * Trama: views wrapper. Consistent structure for header, filters, content,
+ * empty text, pager and footer.
+ */
+#}
+{%
+  set classes = [
+    'view',
+    'view-' ~ id|clean_class,
+    'view-display-' ~ display_id|clean_class,
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+    'flex',
+    'flex-col',
+    'gap-8',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title }}
+  {{ title_suffix }}
+
+  {% if header %}
+    <header class="view-header rich-text">{{ header }}</header>
+  {% endif %}
+
+  {% if exposed %}
+    <div class="view-filters">{{ exposed }}</div>
+  {% endif %}
+
+  {{ attachment_before }}
+
+  {% if rows -%}
+    <div class="view-content">{{ rows }}</div>
+  {% elseif empty -%}
+    <div class="view-empty rich-text text-muted">{{ empty }}</div>
+  {% endif %}
+
+  {{ pager }}
+
+  {{ attachment_after }}
+
+  {% if more %}
+    <div class="view-more">{{ more }}</div>
+  {% endif %}
+
+  {% if footer %}
+    <footer class="view-footer rich-text">{{ footer }}</footer>
+  {% endif %}
+
+  {{ feed_icons }}
+</div>

@@ -1,0 +1,32 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Text
+description: 'Formatted text written in the editor.'
+group: Base
+status: stable
+props:
+  type: object
+  required: [content]
+  properties:
+    content:
+      type: string
+      title: Text
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples: ['<p>Short paragraph with <strong>bold</strong> and <a href="/about">a link</a>.</p>']
+    size:
+      type: string
+      title: 'Text size'
+      enum: [body, lead, small]
+      meta:enum:
+        body: Normal
+        lead: Large
+        small: Small
+      examples: [body]
+    width:
+      type: string
+      title: Width
+      enum: [prose, full]
+      meta:enum:
+        prose: 'Comfortable reading width'
+        full: 'Full width'
+      examples: [prose]

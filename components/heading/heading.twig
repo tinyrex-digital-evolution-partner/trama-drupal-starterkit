@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Heading component. Also used by page-title.html.twig.
+ */
+#}
+{% set level = heading_level|default('h2') %}
+{% set look = style is empty or style == 'auto' ? level : style %}
+{% set heading = html_cva(
+  variants: {
+    look: {
+      display: 'type-display',
+      h1: 'type-h1',
+      h2: 'type-h2',
+      h3: 'type-h3',
+      h4: 'type-h4',
+      h5: 'type-h5',
+      h6: 'type-h6',
+    },
+  }
+) %}
+{% set wrapper = html_cva(
+  base: 'flex flex-col gap-3',
+  variants: {
+    align: {
+      start: 'items-start text-start',
+      center: 'items-center text-center',
+    },
+  }
+) %}
+{% if eyebrow %}
+  <hgroup{{ attributes.addClass(wrapper.apply({ align: align|default('start') })) }}>
+    <p class="type-eyebrow text-accent">{{ eyebrow }}</p>
+    <{{ level }} class="{{ heading.apply({ look: look }) }}">{{ text }}</{{ level }}>
+  </hgroup>
+{% else %}
+  <{{ level }}{{ attributes.addClass(heading.apply({ look: look })).addClass(align == 'center' ? ['text-center'] : []) }}>{{ text }}</{{ level }}>
+{% endif %}

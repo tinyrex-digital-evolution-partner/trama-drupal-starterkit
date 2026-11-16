@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Divider
+description: 'Horizontal separator between content.'
+group: Base
+status: stable
+props:
+  type: object
+  properties:
+    spacing:
+      type: string
+      title: 'Space around'
+      enum: [sm, md, lg]
+      meta:enum:
+        sm: Small
+        md: Medium
+        lg: Large
+      examples: [md]
+    emphasis:
+      type: string
+      title: Emphasis
+      enum: [subtle, strong]
+      meta:enum:
+        subtle: Subtle
+        strong: Strong
+      examples: [subtle]

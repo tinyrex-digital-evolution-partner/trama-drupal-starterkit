@@ -1,0 +1,19 @@
+/**
+ * Language switcher: classes set in ThemeHooks::preprocessLinksLanguageBlock()
+ * (PHP, not scanned by Tailwind) and links--language-block.html.twig.
+ */
+
+@layer components {
+  .language-switcher__link,
+  .language-switcher__current {
+    @apply inline-flex min-h-9 min-w-9 items-center justify-center rounded-control px-2 type-small font-semibold no-underline;
+  }
+
+  .language-switcher__link {
+    @apply text-muted hover:bg-surface-alt hover:text-heading;
+  }
+
+  .language-switcher__current {
+    @apply bg-surface-alt text-heading;
+  }
+}

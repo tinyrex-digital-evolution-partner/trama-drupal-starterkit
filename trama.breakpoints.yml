@@ -1,0 +1,44 @@
+# Same values as src/tokens/breakpoints.css. Used by image styles that the
+# generated theme defines (responsive_image), not by Canvas srcset widths.
+trama.mobile:
+  label: Mobile
+  mediaQuery: ''
+  weight: 0
+  multipliers:
+    - 1x
+    - 2x
+trama.sm:
+  label: 'Small (390px)'
+  mediaQuery: 'all and (min-width: 390px)'
+  weight: 1
+  multipliers:
+    - 1x
+    - 2x
+trama.md:
+  label: 'Tablet (768px)'
+  mediaQuery: 'all and (min-width: 768px)'
+  weight: 2
+  multipliers:
+    - 1x
+    - 2x
+trama.lg:
+  label: 'Laptop (1024px)'
+  mediaQuery: 'all and (min-width: 1024px)'
+  weight: 3
+  multipliers:
+    - 1x
+    - 2x
+trama.xl:
+  label: 'Desktop (1440px)'
+  mediaQuery: 'all and (min-width: 1440px)'
+  weight: 4
+  multipliers:
+    - 1x
+    - 2x
+trama.2xl:
+  label: 'Wide (1920px)'
+  mediaQuery: 'all and (min-width: 1920px)'
+  weight: 5
+  multipliers:
+    - 1x
+    - 2x

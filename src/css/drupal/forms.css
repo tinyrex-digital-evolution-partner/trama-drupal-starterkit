@@ -1,0 +1,105 @@
+/**
+ * Forms: core markup (form-item, description, error message) and Webform.
+ * form-element.html.twig fixes the order label → field → description → error.
+ */
+
+@layer components {
+  .form-item {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-item + .form-item,
+  .form-item + .form-actions,
+  fieldset + .form-item {
+    margin-block-start: 1.25rem;
+  }
+
+  :where(.form-item) > label,
+  .form-item__label,
+  legend {
+    @apply type-small font-semibold text-heading;
+  }
+
+  .form-required::after {
+    content: ' *';
+    color: var(--color-error);
+  }
+
+  :where(
+    input[type='text'],
+    input[type='email'],
+    input[type='url'],
+    input[type='tel'],
+    input[type='number'],
+    input[type='password'],
+    input[type='search'],
+    input[type='date'],
+    input[type='time'],
+    input[type='datetime-local'],
+    select,
+    textarea
+  ) {
+    @apply w-full rounded-control border border-border-strong bg-surface px-3.5 py-2.5 text-text;
+    min-height: 2.75rem;
+    transition: border-color var(--motion-duration-fast);
+
+    &:hover {
+      @apply border-heading;
+    }
+
+    &:focus-visible {
+      @apply border-focus;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed bg-surface-alt text-muted;
+    }
+
+    &.error,
+    &[aria-invalid='true'] {
+      @apply border-error;
+    }
+  }
+
+  textarea {
+    min-height: 8rem;
+  }
+
+  :where(input[type='checkbox'], input[type='radio']) {
+    @apply size-5 accent-accent;
+  }
+
+  .form-type-checkbox,
+  .form-type-radio,
+  .js-form-type-checkbox,
+  .js-form-type-radio {
+    @apply flex-row items-center gap-2.5;
+
+    & > label {
+      @apply type-body font-normal text-text;
+    }
+  }
+
+  .form-item__description,
+  .description {
+    @apply type-small text-muted;
+  }
+
+  .form-item__error-message,
+  .form-item--error-message {
+    @apply type-small font-semibold text-error;
+  }
+
+  fieldset {
+    @apply rounded-card border border-border p-5;
+  }
+
+  .form-actions {
+    @apply mt-8 flex flex-wrap gap-3;
+  }
+
+  /* Submit buttons not rendered through input--submit.html.twig. */
+  :where(input[type='submit'], input[type='button'], input[type='reset']):not(.button) {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-control bg-accent px-5 py-2.5 font-semibold text-accent-contrast transition-colors hover:bg-accent-hover;
+  }
+}

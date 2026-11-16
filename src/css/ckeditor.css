@@ -1,0 +1,16 @@
+/**
+ * CKEditor 5 stylesheet (ckeditor5-stylesheets in the info file).
+ *
+ * Core loads this file on admin pages, not in an iframe: NO preflight and
+ * every rule scoped to .ck-content, so Gin is not affected.
+ */
+
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+@import '../fonts/fonts.css';
+@import '../tokens/index.css';
+@import './base/typography.css';
+@import './base/rich-text.css';

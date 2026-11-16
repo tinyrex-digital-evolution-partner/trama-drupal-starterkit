@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Trama: media entity as <figure>. Optional caption from a field named
+ * field_caption (convention, if the media type has it).
+ */
+#}
+{%
+  set classes = [
+    'media',
+    'media--type-' ~ media.bundle()|clean_class,
+    view_mode ? 'media--view-mode-' ~ view_mode|clean_class,
+    'm-0',
+  ]
+%}
+<figure{{ attributes.addClass(classes) }}>
+  {{ title_suffix.contextual_links }}
+  {{ content|without('field_caption') }}
+  {% if content.field_caption is defined and content.field_caption|render|trim is not empty %}
+    <figcaption>{{ content.field_caption }}</figcaption>
+  {% endif %}
+</figure>

@@ -1,0 +1,25 @@
+/**
+ * Media elements. Tailwind preflight already makes img/video block-level and
+ * fluid; this adds embeds and captions.
+ */
+
+@layer base {
+  iframe {
+    max-width: 100%;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  figcaption {
+    @apply mt-2 type-small text-muted;
+  }
+
+  /* Remote video (oEmbed) keeps its aspect ratio. */
+  .media-oembed-content {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+}

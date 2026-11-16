@@ -1,0 +1,57 @@
+/**
+ * Typography roles as utilities: the single definition of how each role
+ * looks. Used by elements.css (h1–h6, body…), rich-text.css (editor content,
+ * CKEditor included) and directly in templates/components:
+ * <h2 class="type-h1"> looks like an h1 but stays an h2.
+ *
+ * Values come from src/tokens/typography.css.
+ */
+
+@utility type-display {
+  @apply font-heading text-display text-heading;
+  text-wrap: balance;
+}
+
+@utility type-h1 {
+  @apply font-heading text-h1 text-heading;
+  text-wrap: balance;
+}
+
+@utility type-h2 {
+  @apply font-heading text-h2 text-heading;
+  text-wrap: balance;
+}
+
+@utility type-h3 {
+  @apply font-heading text-h3 text-heading;
+  text-wrap: balance;
+}
+
+@utility type-h4 {
+  @apply font-heading text-h4 text-heading;
+}
+
+@utility type-h5 {
+  @apply font-heading text-h5 text-heading;
+}
+
+@utility type-h6 {
+  @apply font-heading text-h6 text-heading;
+}
+
+@utility type-lead {
+  @apply font-body text-lead;
+  text-wrap: pretty;
+}
+
+@utility type-body {
+  @apply font-body text-body;
+}
+
+@utility type-small {
+  @apply font-body text-small;
+}
+
+@utility type-eyebrow {
+  @apply font-body text-eyebrow uppercase;
+}

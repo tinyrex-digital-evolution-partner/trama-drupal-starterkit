@@ -1,0 +1,66 @@
+{#
+/**
+ * @file
+ * Card component: example of composition (atoms + slot).
+ *
+ * - image (prop) or media (slot, e.g. a rendered field in node--teaser).
+ * - The title link is stretched over the whole card (one link, accessible).
+ */
+#}
+{% set card = html_cva(
+  base: 'group relative flex h-full flex-col overflow-hidden bg-surface',
+  variants: {
+    variant: {
+      plain: '',
+      outlined: 'rounded-card border border-border',
+      elevated: 'rounded-card shadow-card transition-shadow duration-300 hover:shadow-raised',
+    },
+  }
+) %}
+{% set body = html_cva(
+  base: 'flex flex-1 flex-col gap-3',
+  variants: {
+    variant: {
+      plain: 'pt-5',
+      outlined: 'p-6',
+      elevated: 'p-6',
+    },
+  }
+) %}
+{% set v = variant|default('outlined') %}
+{% set level = heading_level|default('h3') %}
+{% set has_media = media is not empty and media|render|trim is not empty %}
+
+<article{{ attributes.addClass(card.apply({ variant: v })) }} data-motion-item>
+  {% if has_media or image.src is not empty %}
+    <div class="aspect-[3/2] overflow-hidden {{ v == 'plain' ? 'rounded-card' }}">
+      {% if has_media %}
+        {{ media }}
+      {% else %}
+        {% include 'canvas:image' with {
+          src: image.src,
+          alt: image.alt,
+          width: image.width,
+          height: image.height,
+          sizes: '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw',
+          class: 'block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105',
+        } only %}
+      {% endif %}
+    </div>
+  {% endif %}
+  <div class="{{ body.apply({ variant: v }) }}">
+    {% if eyebrow %}
+      <p class="type-eyebrow text-accent">{{ eyebrow }}</p>
+    {% endif %}
+    <{{ level }} class="type-h4">
+      {% if url %}
+        <a href="{{ url }}" class="text-heading no-underline after:absolute after:inset-0 hover:underline hover:underline-offset-4">{{ title }}</a>
+      {% else %}
+        {{ title }}
+      {% endif %}
+    </{{ level }}>
+    {% if summary %}
+      <p class="text-muted">{{ summary|nl2br }}</p>
+    {% endif %}
+  </div>
+</article>

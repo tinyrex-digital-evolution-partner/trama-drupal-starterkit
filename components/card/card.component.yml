@@ -1,0 +1,57 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Card
+description: 'Composed example: image + eyebrow + heading + summary, whole card clickable. Used by node--teaser.html.twig.'
+group: Blocks
+status: stable
+props:
+  type: object
+  required: [title]
+  properties:
+    title:
+      type: string
+      title: Title
+      examples: ['Card title']
+    url:
+      type: string
+      title: Link
+      format: uri-reference
+      examples: ['/about']
+    eyebrow:
+      type: string
+      title: 'Eyebrow (small text above)'
+      examples: ['Category']
+    summary:
+      type: string
+      title: Summary
+      pattern: '(.|\r?\n)*'
+      examples: ['A short description of the content, two or three lines at most.']
+    image:
+      title: Image
+      type: object
+      $ref: json-schema-definitions://canvas.module/image
+      examples:
+        - src: 'assets/placeholder.jpg'
+          alt: 'Neutral gradient placeholder'
+          width: 1600
+          height: 1000
+    heading_level:
+      type: string
+      title: 'HTML level of the title'
+      enum: [h2, h3, h4]
+      meta:enum:
+        h2: 'H2'
+        h3: 'H3'
+        h4: 'H4'
+      examples: [h3]
+    variant:
+      type: string
+      title: Style
+      enum: [plain, outlined, elevated]
+      meta:enum:
+        plain: Plain
+        outlined: Outlined
+        elevated: Elevated
+      examples: [outlined]
+slots:
+  media:
+    title: 'Media (replaces the image)'

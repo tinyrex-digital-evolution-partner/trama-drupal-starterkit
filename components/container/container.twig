@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Container component.
+ */
+#}
+{% set container = html_cva(
+  base: 'mx-auto w-full',
+  variants: {
+    width: {
+      prose: 'max-w-prose',
+      content: 'max-w-content',
+      wide: 'max-w-wide',
+      full: '',
+    },
+    gutter: {
+      yes: 'px-gutter',
+      no: '',
+    },
+  }
+) %}
+<div{{ attributes.addClass(container.apply({ width: width|default('content'), gutter: gutter is same as(false) ? 'no' : 'yes' })) }}>
+  {% block content %}{{ content }}{% endblock %}
+</div>

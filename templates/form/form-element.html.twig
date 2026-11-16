@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * Trama: form element. Fixed order: label → field → description → error.
+ *
+ * Core links the description to the field (aria-describedby on the input,
+ * id on the description attributes): kept as is.
+ */
+#}
+{%
+  set classes = [
+    'js-form-item',
+    'form-item',
+    'form-type-' ~ type|clean_class,
+    'js-form-type-' ~ type|clean_class,
+    'form-item-' ~ name|clean_class,
+    'js-form-item-' ~ name|clean_class,
+    title_display not in ['after', 'before'] ? 'form-no-label',
+    disabled == 'disabled' ? 'form-disabled',
+    errors ? 'form-item--error',
+  ]
+%}
+{%
+  set description_classes = [
+    'form-item__description',
+    'description',
+    description_display == 'invisible' ? 'visually-hidden',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {% if label_display in ['before', 'invisible'] %}
+    {{ label }}
+  {% endif %}
+  {% if description_display == 'before' and description.content %}
+    <div{{ description.attributes.addClass(description_classes) }}>{{ description.content }}</div>
+  {% endif %}
+  {% if prefix is not empty or suffix is not empty %}
+    <div class="flex items-center gap-2">
+      {% if prefix is not empty %}
+        <span class="field-prefix text-muted">{{ prefix }}</span>
+      {% endif %}
+      {{ children }}
+      {% if suffix is not empty %}
+        <span class="field-suffix text-muted">{{ suffix }}</span>
+      {% endif %}
+    </div>
+  {% else %}
+    {{ children }}
+  {% endif %}
+  {% if label_display == 'after' %}
+    {{ label }}
+  {% endif %}
+  {% if description_display in ['after', 'invisible'] and description.content %}
+    <div{{ description.attributes.addClass(description_classes) }}>{{ description.content }}</div>
+  {% endif %}
+  {% if errors %}
+    <div class="form-item__error-message form-item--error-message">{{ errors }}</div>
+  {% endif %}
+</div>

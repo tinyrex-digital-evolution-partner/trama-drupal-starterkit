@@ -1,0 +1,36 @@
+name: Trama
+type: theme
+description: 'Starterkit for Drupal CMS and Canvas: Single-Directory Components, Tailwind CSS v4, Vite, design tokens. Generate your own theme from it.'
+core_version_requirement: ^11.4
+version: 1.0.0
+base theme: false
+# Starterkit: hidden from Appearance, removed by the generator in generated themes.
+hidden: true
+logo: logo.svg
+
+dependencies:
+  - canvas:canvas
+
+# Every component must declare its props schema.
+enforce_prop_schemas: true
+
+# Loaded everywhere, Canvas previews included. NEVER add trama/motion here:
+# Canvas copies these libraries into its preview iframes.
+libraries:
+  - trama/global
+
+ckeditor5-stylesheets:
+  - dist/ckeditor.css
+
+regions:
+  header: Header
+  content: Content
+  footer: Footer
+
+# Theme settings in code (no UI). Read by Drupal\trama\Hook\ThemeHooks.
+trama:
+  fonts:
+    # Font files to preload, relative to the theme (e.g. dist/inter-latin.woff2).
+    preload: []
+    # Origins to preconnect to when using external fonts.
+    preconnect: []

@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Trama: page layout. Regions: header, content, footer.
+ *
+ * The main content is NOT wrapped in a container on full-bleed routes
+ * (Canvas pages, nodes): their sections/components manage their own width.
+ * Other pages (forms, listings, user pages) get the content container.
+ *
+ * page--4xx.html.twig extends this template and overrides the `main` block.
+ */
+#}
+<div class="flex min-h-svh flex-col">
+  {% if page.header %}
+    <header class="relative z-10 border-b border-border bg-surface">
+      <div class="mx-auto flex w-full max-w-wide flex-wrap items-center justify-between gap-x-8 gap-y-4 px-gutter py-4">
+        {{ page.header }}
+      </div>
+    </header>
+  {% endif %}
+
+  <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+    {% block main %}
+      {% if full_bleed %}
+        {{ page.content }}
+      {% else %}
+        <div class="mx-auto flex w-full max-w-content flex-col gap-stack px-gutter py-section-sm">
+          {{ page.content }}
+        </div>
+      {% endif %}
+    {% endblock %}
+  </main>
+
+  <footer class="mt-auto border-t border-border bg-surface-alt">
+    {% if page.footer %}
+      <div class="mx-auto grid w-full max-w-wide gap-10 px-gutter py-section-sm md:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+        {{ page.footer }}
+      </div>
+    {% endif %}
+    <div class="mx-auto w-full max-w-wide px-gutter">
+      <p class="border-t border-border py-6 type-small text-muted">
+        © {{ 'now'|date('Y') }} {{ site_name }}
+      </p>
+    </div>
+  </footer>
+</div>

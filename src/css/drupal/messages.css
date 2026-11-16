@@ -1,0 +1,57 @@
+/**
+ * Status messages. Same classes for status-messages.html.twig and for the
+ * messages created in JS by Drupal.Message (AJAX), whose markup the theme
+ * does not control.
+ */
+
+@layer components {
+  .messages {
+    @apply flex items-start gap-3 rounded-card border-s-4 bg-surface-alt px-5 py-4 type-small text-text;
+
+    & + .messages {
+      margin-block-start: 0.75rem;
+    }
+
+    & a {
+      @apply font-semibold;
+    }
+  }
+
+  .messages--status {
+    @apply border-success bg-success-surface;
+  }
+
+  .messages--warning {
+    @apply border-warning bg-warning-surface;
+  }
+
+  .messages--error {
+    @apply border-error bg-error-surface;
+  }
+
+  .messages__icon {
+    @apply mt-0.5 shrink-0;
+  }
+
+  .messages--status .messages__icon {
+    @apply text-success;
+  }
+  .messages--warning .messages__icon {
+    @apply text-warning;
+  }
+  .messages--error .messages__icon {
+    @apply text-error;
+  }
+
+  .messages__content {
+    @apply min-w-0 flex-1;
+  }
+
+  .messages__list {
+    @apply list-disc ps-5;
+  }
+
+  .messages__close {
+    @apply -me-1 -mt-1 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted hover:text-heading;
+  }
+}

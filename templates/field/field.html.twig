@@ -1,0 +1,55 @@
+{#
+/**
+ * @file
+ * Trama: field. Lean markup, label as eyebrow, inline or above.
+ *
+ * Formatted text fields get .rich-text from ThemeHooks::preprocessField().
+ */
+#}
+{%
+  set classes = [
+    'field',
+    'field--name-' ~ field_name|clean_class,
+    'field--type-' ~ field_type|clean_class,
+    'field--label-' ~ label_display,
+    label_display == 'inline' ? 'flex',
+    label_display == 'inline' ? 'flex-wrap',
+    label_display == 'inline' ? 'items-baseline',
+    label_display == 'inline' ? 'gap-x-3',
+  ]
+%}
+{%
+  set title_classes = [
+    'field__label',
+    'type-eyebrow',
+    'text-muted',
+    label_display == 'above' ? 'mb-2',
+    label_display == 'visually_hidden' ? 'visually-hidden',
+  ]
+%}
+{% if label_hidden %}
+  {% if multiple %}
+    <div{{ attributes.addClass(classes, 'field__items', 'flex', 'flex-col', 'gap-2') }}>
+      {% for item in items %}
+        <div{{ item.attributes.addClass('field__item') }}>{{ item.content }}</div>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% for item in items %}
+      <div{{ attributes.addClass(classes, 'field__item') }}>{{ item.content }}</div>
+    {% endfor %}
+  {% endif %}
+{% else %}
+  <div{{ attributes.addClass(classes) }}>
+    <div{{ title_attributes.addClass(title_classes) }}>{{ label }}</div>
+    {% if multiple %}
+      <div class="field__items flex flex-col gap-2">
+    {% endif %}
+    {% for item in items %}
+      <div{{ item.attributes.addClass('field__item') }}>{{ item.content }}</div>
+    {% endfor %}
+    {% if multiple %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,72 @@
+/**
+ * Global element styles: maps typography roles and tokens to HTML elements.
+ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--spacing-section-sm);
+  }
+
+  body {
+    @apply bg-surface type-body text-text antialiased;
+  }
+
+  h1 {
+    @apply type-h1;
+  }
+  h2 {
+    @apply type-h2;
+  }
+  h3 {
+    @apply type-h3;
+  }
+  h4 {
+    @apply type-h4;
+  }
+  h5 {
+    @apply type-h5;
+  }
+  h6 {
+    @apply type-h6;
+  }
+
+  a {
+    @apply text-link underline decoration-1 underline-offset-[0.2em] transition-colors;
+
+    &:hover {
+      @apply text-link-hover decoration-2;
+    }
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+  }
+
+  small {
+    @apply type-small;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  hr {
+    @apply border-border;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+}

@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * Trama: node teaser → card component.
+ *
+ * REFERENCE EXAMPLE for mapping a node to a component: copy it for each
+ * content type in the generated theme (node--<type>--teaser.html.twig) and
+ * map that type's fields.
+ *
+ * Standard node: title + body summary. field_image (if present in the teaser
+ * display) fills the card `media` slot.
+ */
+#}
+{% set summary = content.body is defined ? content.body|render|striptags|trim : '' %}
+{% if summary|length > 200 %}
+  {% set summary = summary|slice(0, 197)|trim ~ '…' %}
+{% endif %}
+<div{{ attributes.addClass('node', 'node--type-' ~ node.bundle|clean_class, 'node--view-mode-teaser', 'relative', 'h-full') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {% include 'trama:card' with {
+    title: node.label,
+    url: url,
+    summary: summary,
+    heading_level: 'h3',
+    variant: 'outlined',
+    media: content.field_image ?? null,
+  } only %}
+</div>

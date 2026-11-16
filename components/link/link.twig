@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Link component.
+ */
+#}
+{% set link = html_cva(
+  base: 'group inline-flex items-center gap-1.5 transition-colors',
+  variants: {
+    style: {
+      default: 'text-link underline decoration-1 underline-offset-[0.2em] hover:text-link-hover hover:decoration-2',
+      arrow: 'font-semibold text-link no-underline hover:text-link-hover',
+      subtle: 'text-text no-underline hover:text-heading hover:underline hover:underline-offset-4',
+    },
+  }
+) %}
+{% set attributes = attributes.addClass(link.apply({ style: style|default('default') })) %}
+{% if external %}
+  {% set attributes = attributes.setAttribute('target', '_blank').setAttribute('rel', 'noopener noreferrer') %}
+{% endif %}
+<a{{ attributes }} href="{{ url }}">
+  <span>{{ label }}</span>
+  {% if style == 'arrow' %}
+    <span class="transition-transform duration-150 group-hover:translate-x-1">{{ icon('trama', 'arrow-right', { size: 18 }) }}</span>
+  {% endif %}
+  {% if external %}
+    {{ icon('trama', 'external', { size: 16 }) }}
+    <span class="visually-hidden">{{ '(opens in a new tab)'|t }}</span>
+  {% endif %}
+</a>

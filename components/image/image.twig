@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Image component.
+ *
+ * canvas:image builds the srcset (WebP, Canvas parametrized widths) and keeps
+ * width/height. `priority` = LCP image: eager + fetchpriority high.
+ */
+#}
+{% set frame = html_cva(
+  base: 'overflow-hidden',
+  variants: {
+    ratio: {
+      auto: '',
+      '16:9': 'aspect-video',
+      '3:2': 'aspect-[3/2]',
+      '4:3': 'aspect-[4/3]',
+      '1:1': 'aspect-square',
+      '4:5': 'aspect-[4/5]',
+      '21:9': 'aspect-[21/9]',
+    },
+    rounded: {
+      yes: 'rounded-card',
+      no: '',
+    },
+  }
+) %}
+{% set r = ratio|default('auto') %}
+{% set img_attributes = create_attribute(priority ? { fetchpriority: 'high' } : {}) %}
+<figure{{ attributes.addClass('m-0') }}>
+  <div class="{{ frame.apply({ ratio: r, rounded: rounded ? 'yes' : 'no' }) }}">
+    {% include 'canvas:image' with {
+      src: image.src,
+      alt: image.alt,
+      width: image.width,
+      height: image.height,
+      loading: priority ? 'eager' : 'lazy',
+      class: r == 'auto' ? 'block h-auto w-full' : 'block h-full w-full object-cover',
+      attributes: img_attributes,
+    } only %}
+  </div>
+  {% if caption %}
+    <figcaption>{{ caption }}</figcaption>
+  {% endif %}
+</figure>

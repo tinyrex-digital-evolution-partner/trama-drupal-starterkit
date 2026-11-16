@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Text component: editor content styled by .rich-text.
+ */
+#}
+{% set text = html_cva(
+  base: 'rich-text',
+  variants: {
+    size: {
+      body: 'type-body',
+      lead: 'type-lead',
+      small: 'type-small',
+    },
+    width: {
+      prose: 'max-w-prose',
+      full: '',
+    },
+  }
+) %}
+<div{{ attributes.addClass(text.apply({ size: size|default('body'), width: width|default('prose') })) }}>
+  {{ content }}
+</div>

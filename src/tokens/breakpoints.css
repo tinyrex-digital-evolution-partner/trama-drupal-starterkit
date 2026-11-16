@@ -1,0 +1,13 @@
+/**
+ * Breakpoints (mobile first). Same values as trama.breakpoints.yml.
+ * 390 / 768 / 1024 / 1440 / 1920 (max content width for 2K-4K screens).
+ */
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 24.375rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+  --breakpoint-2xl: 120rem;
+}

@@ -1,0 +1,64 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Button
+description: 'Call to action. A link when it has a URL, a button otherwise.'
+group: Base
+status: stable
+props:
+  type: object
+  required: [label]
+  properties:
+    label:
+      type: string
+      title: Label
+      examples: ['Discover more']
+    url:
+      type: string
+      title: Link
+      format: uri-reference
+      examples: ['/about']
+    variant:
+      type: string
+      title: Style
+      enum: [primary, secondary, ghost]
+      meta:enum:
+        primary: Primary
+        secondary: Secondary
+        ghost: Text only
+      examples: [primary]
+    size:
+      type: string
+      title: Size
+      enum: [sm, md, lg]
+      meta:enum:
+        sm: Small
+        md: Medium
+        lg: Large
+      examples: [md]
+    icon:
+      type: string
+      title: Icon
+      enum: [none, arrow-right, arrow-left, chevron-right, chevron-down, external, download, plus, search, info]
+      meta:enum:
+        none: None
+        arrow-right: 'Arrow right'
+        arrow-left: 'Arrow left'
+        chevron-right: 'Chevron right'
+        chevron-down: 'Chevron down'
+        external: 'External link'
+        download: Download
+        plus: Plus
+        search: Search
+        info: Info
+      examples: [none]
+    icon_position:
+      type: string
+      title: 'Icon position'
+      enum: [end, start]
+      meta:enum:
+        end: 'After the label'
+        start: 'Before the label'
+      examples: [end]
+    full_width:
+      type: boolean
+      title: 'Full width'
+      examples: [false]

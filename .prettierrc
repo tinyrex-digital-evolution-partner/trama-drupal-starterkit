@@ -1,0 +1,9 @@
+{
+  "plugins": ["@zackad/prettier-plugin-twig", "prettier-plugin-tailwindcss"],
+  "singleQuote": true,
+  "printWidth": 100,
+  "tailwindStylesheet": "./src/css/main.css",
+  "overrides": [
+    { "files": "*.twig", "options": { "twigAlwaysBreakObjects": false } }
+  ]
+}

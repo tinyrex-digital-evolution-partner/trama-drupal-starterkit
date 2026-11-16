@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Trama: unformatted list. Rows without the extra .views-row wrapper.
+ *
+ * In the generated theme, override per view to place rows in the grid
+ * component, e.g. views-view-unformatted--news.html.twig:
+ *
+ *   {% set cards %}{% for row in rows %}{{ row.content }}{% endfor %}{% endset %}
+ *   {% include 'trama:grid' with { columns: '3', items: cards } only %}
+ */
+#}
+{% if title %}
+  <h3 class="mb-4 type-h4">{{ title }}</h3>
+{% endif %}
+{% for row in rows %}
+  {% if row.attributes|render|trim is not empty %}
+    <div{{ row.attributes }}>{{- row.content -}}</div>
+  {% else %}
+    {{- row.content -}}
+  {% endif %}
+{% endfor %}

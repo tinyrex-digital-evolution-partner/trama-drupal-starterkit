@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Divider component.
+ */
+#}
+{% set divider = html_cva(
+  base: 'w-full border-0 border-t',
+  variants: {
+    spacing: {
+      sm: 'my-4',
+      md: 'my-stack',
+      lg: 'my-section-sm',
+    },
+    emphasis: {
+      subtle: 'border-border',
+      strong: 'border-border-strong',
+    },
+  }
+) %}
+<hr{{ attributes.addClass(divider.apply({ spacing: spacing|default('md'), emphasis: emphasis|default('subtle') })) }}>

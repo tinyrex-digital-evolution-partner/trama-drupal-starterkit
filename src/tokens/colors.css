@@ -1,0 +1,77 @@
+/**
+ * Colors.
+ *
+ * Primitives are neutral placeholders: replace them with the brand palette.
+ * Components and templates use semantic tokens only (bg-surface, text-text…).
+ */
+
+:root {
+  --palette-neutral-0: oklch(1 0 0);
+  --palette-neutral-50: oklch(0.985 0.002 260);
+  --palette-neutral-100: oklch(0.965 0.004 260);
+  --palette-neutral-200: oklch(0.92 0.006 260);
+  --palette-neutral-300: oklch(0.87 0.008 260);
+  --palette-neutral-500: oklch(0.6 0.012 260);
+  --palette-neutral-600: oklch(0.48 0.014 260);
+  --palette-neutral-800: oklch(0.28 0.012 260);
+  --palette-neutral-900: oklch(0.21 0.01 260);
+  --palette-neutral-950: oklch(0.15 0.008 260);
+
+  --palette-accent-300: oklch(0.78 0.11 255);
+  --palette-accent-500: oklch(0.58 0.19 255);
+  --palette-accent-600: oklch(0.5 0.19 255);
+  --palette-accent-700: oklch(0.43 0.17 255);
+
+  --palette-green-100: oklch(0.95 0.05 150);
+  --palette-green-700: oklch(0.45 0.12 150);
+  --palette-amber-100: oklch(0.96 0.06 85);
+  --palette-amber-700: oklch(0.5 0.12 70);
+  --palette-red-100: oklch(0.94 0.04 25);
+  --palette-red-700: oklch(0.5 0.19 27);
+}
+
+@theme {
+  /* Only semantic colors: no default Tailwind palette in templates. */
+  --color-*: initial;
+
+  --color-surface: var(--palette-neutral-0);
+  --color-surface-alt: var(--palette-neutral-100);
+  --color-text: var(--palette-neutral-800);
+  --color-heading: var(--palette-neutral-950);
+  --color-muted: var(--palette-neutral-600);
+  --color-border: var(--palette-neutral-200);
+  --color-border-strong: var(--palette-neutral-500);
+
+  --color-accent: var(--palette-accent-600);
+  --color-accent-hover: var(--palette-accent-700);
+  --color-accent-contrast: var(--palette-neutral-0);
+  --color-link: var(--palette-accent-600);
+  --color-link-hover: var(--palette-accent-700);
+  --color-focus: var(--palette-accent-500);
+
+  --color-success: var(--palette-green-700);
+  --color-success-surface: var(--palette-green-100);
+  --color-warning: var(--palette-amber-700);
+  --color-warning-surface: var(--palette-amber-100);
+  --color-error: var(--palette-red-700);
+  --color-error-surface: var(--palette-red-100);
+}
+
+/* Dark sections: redefine semantic tokens on a container, no extra classes. */
+@layer base {
+  [data-theme='dark'] {
+    --color-surface: var(--palette-neutral-950);
+    --color-surface-alt: var(--palette-neutral-900);
+    --color-text: var(--palette-neutral-200);
+    --color-heading: var(--palette-neutral-0);
+    --color-muted: var(--palette-neutral-500);
+    --color-border: var(--palette-neutral-800);
+    --color-border-strong: var(--palette-neutral-600);
+    --color-accent: var(--palette-accent-300);
+    --color-accent-hover: var(--palette-neutral-0);
+    --color-accent-contrast: var(--palette-neutral-950);
+    --color-link: var(--palette-accent-300);
+    --color-link-hover: var(--palette-neutral-0);
+    --color-focus: var(--palette-accent-300);
+  }
+}

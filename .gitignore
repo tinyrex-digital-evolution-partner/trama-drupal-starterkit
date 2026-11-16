@@ -1,0 +1,3 @@
+node_modules/
+# Built assets: run npm run build.
+dist/

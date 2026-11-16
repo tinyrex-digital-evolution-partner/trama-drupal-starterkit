@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Trama: language switcher (IT / EN).
+ *
+ * ThemeHooks::preprocessLinksLanguageBlock() provides `label` (short code +
+ * hidden full name), `langcode` and `is_current`. The current language is not
+ * a link.
+ */
+#}
+{% if links %}
+  <ul{{ attributes.addClass('language-switcher', 'flex', 'items-center', 'gap-1') }}>
+    {% for item in links %}
+      <li{{ item.attributes }}>
+        {% if item.is_current %}
+          <span class="language-switcher__current" lang="{{ item.langcode }}" aria-current="true">{{ item.label }}</span>
+        {% elseif item.link %}
+          {{ item.link }}
+        {% else %}
+          <span{{ item.text_attributes }}>{{ item.text }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

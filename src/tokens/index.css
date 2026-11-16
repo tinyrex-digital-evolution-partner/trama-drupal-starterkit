@@ -1,0 +1,16 @@
+/**
+ * Design tokens: the ONLY place where design values live.
+ *
+ * Two levels:
+ * - primitives (--palette-*, plain :root variables, no utilities);
+ * - semantic tokens (@theme), which generate the Tailwind utilities used by
+ *   components and templates (bg-surface, text-heading, px-gutter…).
+ *
+ * To rebrand a generated theme, edit the files in this folder only.
+ */
+@import './colors.css';
+@import './typography.css';
+@import './spacing.css';
+@import './breakpoints.css';
+@import './effects.css';
+@import './motion.css';

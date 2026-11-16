@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Trama: taxonomy term.
+ *
+ * Full view (term page): description as an intro above the listing (the
+ * title is the page-title block). Other view modes: linked name + content.
+ */
+#}
+{%
+  set classes = [
+    'taxonomy-term',
+    'vocabulary-' ~ term.bundle|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if name and view_mode != 'full' %}
+    <h2 class="type-h4">
+      <a href="{{ url }}" class="text-heading no-underline hover:underline hover:underline-offset-4">{{ name }}</a>
+    </h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% if view_mode == 'full' %}
+    {% if content.description|render|trim is not empty %}
+      <div class="mb-section-sm max-w-prose type-lead text-muted">
+        {{ content.description }}
+      </div>
+    {% endif %}
+    {{ content|without('description') }}
+  {% else %}
+    {{ content }}
+  {% endif %}
+</div>

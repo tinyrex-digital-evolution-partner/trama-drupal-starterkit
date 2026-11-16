@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Badge component.
+ */
+#}
+{% set badge = html_cva(
+  base: 'inline-flex items-center rounded-pill px-2.5 py-0.5 type-eyebrow',
+  variants: {
+    variant: {
+      neutral: 'bg-surface-alt text-heading',
+      accent: 'bg-accent text-accent-contrast',
+      success: 'bg-success-surface text-success',
+      warning: 'bg-warning-surface text-warning',
+      error: 'bg-error-surface text-error',
+    },
+  }
+) %}
+<span{{ attributes.addClass(badge.apply({ variant: variant|default('neutral') })) }}>{{ label }}</span>

@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Trama: form submit → button component.
+ *
+ * The <button> keeps all the input attributes (type="submit", name, value,
+ * id, data-drupal-selector), so Form API and AJAX see the same values.
+ */
+#}
+{% include 'trama:button' with {
+  label: attributes.value ~ '',
+  variant: 'primary',
+  size: 'md',
+  attributes: attributes,
+} only %}
+{{ children }}

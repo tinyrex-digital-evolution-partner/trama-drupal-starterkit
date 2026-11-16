@@ -1,0 +1,25 @@
+/**
+ * Motion tokens, shared by CSS transitions and GSAP (src/js/motion.js reads
+ * the --motion-* variables).
+ */
+
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 300ms;
+  --motion-duration-slow: 800ms;
+  --motion-distance: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-distance: 0rem;
+  }
+}
