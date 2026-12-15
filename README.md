@@ -27,7 +27,7 @@ Trama is only needed while generating. Clone it into the site, generate your the
 
 ```bash
 # 1. Clone a tagged release into the site (from the project root).
-git clone --branch 1.0.0 --depth 1 https://github.com/tinyrex-digital-evolution-partner/trama.git web/themes/custom/trama
+git clone --branch 1.0.0 --depth 1 https://github.com/tinyrex-digital-evolution-partner/trama-drupal-starterkit.git web/themes/custom/trama
 
 # 2. Build Trama once: the generator needs node_modules/ and dist/ to exist.
 (cd web/themes/custom/trama && npm install && npm run build)
