@@ -2,6 +2,10 @@
 
 All notable changes to Trama. Generated themes record their source version in `generator: trama:<version>`; use this file to port fixes to them.
 
+## Unreleased
+
+- Removed the light/dark mechanism: no `data-theme` on `<html>`, no semantic tokens redefined on `[data-theme='dark']`, no `theme` prop on the Section component. One color scheme; areas with their own colors get dedicated semantic tokens. Port: delete the `[data-theme]` blocks from `src/tokens/colors.css`, the `theme` prop and its `data-theme` attribute from `section`, and the attribute in `html.html.twig`.
+
 ## 1.0.0 — 2026-11-16
 
 First release.

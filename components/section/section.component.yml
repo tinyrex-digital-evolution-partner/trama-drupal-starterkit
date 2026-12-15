@@ -33,14 +33,6 @@ props:
         surface: Default
         alt: Alternative
       examples: [surface]
-    theme:
-      type: string
-      title: Theme
-      enum: [light, dark]
-      meta:enum:
-        light: Light
-        dark: Dark
-      examples: [light]
     anchor:
       type: string
       title: 'Anchor (id)'

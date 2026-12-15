@@ -3,7 +3,6 @@
  * @file
  * Section component.
  *
- * theme: dark sets data-theme="dark": semantic tokens switch, no extra classes.
  * reveal: data-motion="reveal", animated by the motion library (public pages
  * only). Without JS the content is simply visible.
  */
@@ -26,9 +25,6 @@
   spacing: spacing|default('md'),
   background: background|default('surface'),
 })) %}
-{% if theme == 'dark' %}
-  {% set attributes = attributes.setAttribute('data-theme', 'dark') %}
-{% endif %}
 {% if anchor %}
   {% set attributes = attributes.setAttribute('id', anchor) %}
 {% endif %}
