@@ -11,6 +11,9 @@ Read `README.md` first. Rules that MUST hold in this theme (and in themes genera
   - NEVER pass render arrays or markup to string props.
 - Component JS files: `<name>.behavior.js` (always loaded) or `<name>.motion.js` (public pages only). NEVER `<name>.js`, which core loads raw.
 - JS: vanilla ES modules, `Drupal.behaviors` + `once()`, `data-*` selectors, no jQuery, libraries from npm only.
+- Translatable JS strings: `Drupal.t('literal')` / `Drupal.formatPlural(n, '…', '…')` with plain string literals, never template literals with `${…}`; placeholders go in the args object. The build keeps them readable by Drupal (`vite.drupal-strings.js`).
+- Breakpoints: values only in `src/tokens/breakpoints.css`. In CSS use `@variant md { … }` / `max-md`, never a width in `@media`; in JS import from `src/js/lib/breakpoints.js`.
+- Page transitions: only `navigateWithTransition(url)` (`src/js/lib/view-transition.js`); no AJAX navigation (Barba, Swup…).
 - `motion` library: NEVER in the info file `libraries` key. It is attached by `ThemeHooks::pageAttachmentsAlter()` on non-`canvas.*` routes.
 - Templates:
   - override only to change structure;

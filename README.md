@@ -6,10 +6,12 @@ Trama is not meant to be used as is: generate your own theme from it, then custo
 
 - **Single-Directory Components** ready for Canvas: `button`, `link`, `heading`, `text`, `image`, `icon`, `badge`, `divider`, `container`, `section`, `grid`, and `card` (a composed example).
 - **Design tokens** in one folder (`src/tokens/`): colors, typography, spacing, breakpoints, effects, motion.
-- **Typography roles** (`type-display`, `type-h1`…`type-h6`, `type-lead`, `type-body`, `type-small`, `type-eyebrow`). Each role sets family, fluid size, line height, letter spacing and weight. The same roles style the site and CKEditor.
+- **Typography roles** (`type-display`, `type-h1`…`type-h6`, `type-lead`, `type-body`, `type-small`, `type-caption`, `type-eyebrow`). Each role sets family, fluid size, line height, letter spacing, weight and width (variable fonts). The same roles style the site and CKEditor.
+- **Breakpoints** 576 / 992 / 1280 / 1440 / 1920: below 992px the phone layout, from 992px the desktop one.
 - **Tailwind CSS v4 + Vite** in build/watch mode. There is no dev server: the asset files have fixed names, so `*.libraries.yml` points straight at them.
 - **24 templates** for everything visitors see: layout, error pages, menus, language switcher, breadcrumb, pager, node, teaser → card, fields, media, views, forms, messages.
-- **Animations** with GSAP + ScrollTrigger + Lenis. They run only on the public site, never inside Canvas, and respect `prefers-reduced-motion`.
+- **Animations** with GSAP + ScrollTrigger + Lenis: scroll reveals, smooth scroll to anchors, page transitions on request (View Transitions). They run only on the public site, never inside Canvas, and respect `prefers-reduced-motion`.
+- **Translatable JS**: `Drupal.t()` strings survive the minified build, so Drupal finds and translates them.
 - **WebP and SVG**:
   - responsive WebP `srcset` comes from Canvas (`canvas:image`);
   - icons are inline SVG through the core Icon API (`trama.icons.yml`).
