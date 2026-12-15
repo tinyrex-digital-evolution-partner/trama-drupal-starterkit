@@ -8,28 +8,28 @@ trama.mobile:
     - 1x
     - 2x
 trama.sm:
-  label: 'Small (390px)'
-  mediaQuery: 'all and (min-width: 390px)'
+  label: 'Small (576px)'
+  mediaQuery: 'all and (min-width: 576px)'
   weight: 1
   multipliers:
     - 1x
     - 2x
 trama.md:
-  label: 'Tablet (768px)'
-  mediaQuery: 'all and (min-width: 768px)'
+  label: 'Desktop (992px)'
+  mediaQuery: 'all and (min-width: 992px)'
   weight: 2
   multipliers:
     - 1x
     - 2x
 trama.lg:
-  label: 'Laptop (1024px)'
-  mediaQuery: 'all and (min-width: 1024px)'
+  label: 'Large (1280px)'
+  mediaQuery: 'all and (min-width: 1280px)'
   weight: 3
   multipliers:
     - 1x
     - 2x
 trama.xl:
-  label: 'Desktop (1440px)'
+  label: 'Extra large (1440px)'
   mediaQuery: 'all and (min-width: 1440px)'
   weight: 4
   multipliers:

@@ -1,13 +1,19 @@
 /**
  * Breakpoints (mobile first). Same values as trama.breakpoints.yml.
- * 390 / 768 / 1024 / 1440 / 1920 (max content width for 2K-4K screens).
+ * 576 / 992 / 1280 / 1440 / 1920 (max content width for 2K-4K screens).
+ *
+ * md (992px) is the switch between the phone layout and the desktop one:
+ * tablets in portrait get the phone layout, in landscape the desktop one.
+ *
+ * In the theme CSS use @variant md { … } / @variant max-md { … }, never a
+ * width in @media: the value lives only here. JS: src/js/lib/breakpoints.js.
  */
 
 @theme {
   --breakpoint-*: initial;
-  --breakpoint-sm: 24.375rem;
-  --breakpoint-md: 48rem;
-  --breakpoint-lg: 64rem;
+  --breakpoint-sm: 36rem;
+  --breakpoint-md: 62rem;
+  --breakpoint-lg: 80rem;
   --breakpoint-xl: 90rem;
   --breakpoint-2xl: 120rem;
 }
