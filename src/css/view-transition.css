@@ -1,0 +1,24 @@
+/**
+ * Page transitions (src/js/lib/view-transition.js). Part of the `motion`
+ * library (imported by src/js/motion.js), so only public pages opt in, never
+ * Canvas. The script skips every navigation not started by
+ * navigateWithTransition().
+ *
+ * The fade waits (animation-delay) until the script starts it, when the
+ * entrance animations of the new page have set their initial state; without
+ * the script it starts on its own after the delay.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--motion-duration-medium);
+    animation-timing-function: ease;
+    animation-delay: 2s;
+    animation-fill-mode: both;
+  }
+}

@@ -1,9 +1,16 @@
 /**
  * Motion tokens, shared by CSS transitions and GSAP (src/js/motion.js reads
- * the --motion-* variables).
+ * the --motion-* variables; the curves are repeated there as GSAP eases).
+ *
+ * In templates: duration-(--motion-duration-base) ease-out…, so durations
+ * drop to 0 with prefers-reduced-motion.
  */
 
 @theme {
+  /* Same values as EASES in src/js/motion.js. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -11,6 +18,7 @@
 :root {
   --motion-duration-fast: 150ms;
   --motion-duration-base: 300ms;
+  --motion-duration-medium: 500ms;
   --motion-duration-slow: 800ms;
   --motion-distance: 2rem;
 }
@@ -19,6 +27,7 @@
   :root {
     --motion-duration-fast: 0ms;
     --motion-duration-base: 0ms;
+    --motion-duration-medium: 0ms;
     --motion-duration-slow: 0ms;
     --motion-distance: 0rem;
   }

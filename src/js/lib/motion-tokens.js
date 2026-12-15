@@ -13,6 +13,7 @@ export const motionTokens = () => {
   return {
     fast: seconds(style.getPropertyValue('--motion-duration-fast')),
     base: seconds(style.getPropertyValue('--motion-duration-base')),
+    medium: seconds(style.getPropertyValue('--motion-duration-medium')),
     slow: seconds(style.getPropertyValue('--motion-duration-slow')),
     distance: style.getPropertyValue('--motion-distance').trim() || '2rem',
   };
