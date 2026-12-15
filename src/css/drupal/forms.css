@@ -8,6 +8,13 @@
     @apply flex flex-col gap-1.5;
   }
 
+  /* #states shows a hidden item with an inline display: block (core
+     states.js): keep the flex layout, or checkbox and label split in two
+     lines. Webform does the same for its flexbox. */
+  .form-item[style*='display: block'] {
+    display: flex !important;
+  }
+
   .form-item + .form-item,
   .form-item + .form-actions,
   fieldset + .form-item {

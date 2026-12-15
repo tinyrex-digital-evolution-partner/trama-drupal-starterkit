@@ -2,10 +2,13 @@
 /**
  * @file
  * Link component.
+ *
+ * w-fit: in a vertical stack (flex column) the link keeps its natural width
+ * instead of stretching to the column.
  */
 #}
 {% set link = html_cva(
-  base: 'group inline-flex items-center gap-1.5 transition-colors',
+  base: 'group inline-flex w-fit items-center gap-1.5 transition-colors',
   variants: {
     style: {
       default: 'text-link underline decoration-1 underline-offset-[0.2em] hover:text-link-hover hover:decoration-2',
