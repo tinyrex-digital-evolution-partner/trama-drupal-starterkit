@@ -4,54 +4,70 @@
  * CKEditor included) and directly in templates/components:
  * <h2 class="type-h1"> looks like an h1 but stays an h2.
  *
- * Values come from src/tokens/typography.css.
+ * Values come from src/tokens/typography.css (font-stretch included).
  */
 
 @utility type-display {
   @apply font-heading text-display text-heading;
+  font-stretch: var(--text-display--font-stretch);
   text-wrap: balance;
 }
 
 @utility type-h1 {
   @apply font-heading text-h1 text-heading;
+  font-stretch: var(--text-h1--font-stretch);
   text-wrap: balance;
 }
 
 @utility type-h2 {
   @apply font-heading text-h2 text-heading;
+  font-stretch: var(--text-h2--font-stretch);
   text-wrap: balance;
 }
 
 @utility type-h3 {
   @apply font-heading text-h3 text-heading;
+  font-stretch: var(--text-h3--font-stretch);
   text-wrap: balance;
 }
 
 @utility type-h4 {
   @apply font-heading text-h4 text-heading;
+  font-stretch: var(--text-h4--font-stretch);
 }
 
 @utility type-h5 {
   @apply font-heading text-h5 text-heading;
+  font-stretch: var(--text-h5--font-stretch);
 }
 
 @utility type-h6 {
   @apply font-heading text-h6 text-heading;
+  font-stretch: var(--text-h6--font-stretch);
 }
 
 @utility type-lead {
   @apply font-body text-lead;
+  font-stretch: var(--text-lead--font-stretch);
   text-wrap: pretty;
 }
 
 @utility type-body {
   @apply font-body text-body;
+  font-stretch: var(--text-body--font-stretch);
 }
 
 @utility type-small {
   @apply font-body text-small;
+  font-stretch: var(--text-small--font-stretch);
+}
+
+@utility type-caption {
+  @apply font-body text-caption;
+  font-stretch: var(--text-caption--font-stretch);
 }
 
 @utility type-eyebrow {
   @apply font-body text-eyebrow uppercase;
+  font-stretch: var(--text-eyebrow--font-stretch);
 }

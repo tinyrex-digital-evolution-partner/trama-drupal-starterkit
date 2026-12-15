@@ -7,6 +7,11 @@
  * Each role is a Tailwind text token with sub-properties, so `text-h1` sets
  * size, line height, letter spacing and weight at once. The role → element
  * mapping lives in src/css/base/typography.css and elements.css.
+ *
+ * Font width (font-stretch, wdth axis of variable fonts) is not a Tailwind
+ * sub-property: it lives in :root as --text-<role>--font-stretch and the
+ * type-* utilities apply it. 100% = normal width (no effect on fonts
+ * without a wdth axis).
  */
 
 @theme {
@@ -68,8 +73,28 @@
   --text-small--letter-spacing: 0em;
   --text-small--font-weight: 400;
 
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0em;
+  --text-caption--font-weight: 400;
+
   --text-eyebrow: 0.75rem;
   --text-eyebrow--line-height: 1.4;
   --text-eyebrow--letter-spacing: 0.12em;
   --text-eyebrow--font-weight: 600;
+}
+
+:root {
+  --text-display--font-stretch: 100%;
+  --text-h1--font-stretch: 100%;
+  --text-h2--font-stretch: 100%;
+  --text-h3--font-stretch: 100%;
+  --text-h4--font-stretch: 100%;
+  --text-h5--font-stretch: 100%;
+  --text-h6--font-stretch: 100%;
+  --text-lead--font-stretch: 100%;
+  --text-body--font-stretch: 100%;
+  --text-small--font-stretch: 100%;
+  --text-caption--font-stretch: 100%;
+  --text-eyebrow--font-stretch: 100%;
 }

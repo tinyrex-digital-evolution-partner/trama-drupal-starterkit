@@ -1,0 +1,13 @@
+/**
+ * Layout utilities.
+ *
+ * layout-grid: a 12-column grid (gap: --spacing-grid). Children place
+ * themselves with col-span-* / col-start-*, usually from md up:
+ * <div class="layout-grid"><div class="col-span-12 md:col-span-7">…
+ */
+
+@utility layout-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--spacing-grid);
+}

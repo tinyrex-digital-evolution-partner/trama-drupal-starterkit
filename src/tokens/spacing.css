@@ -1,7 +1,7 @@
 /**
  * Spacing and layout widths.
  *
- * Utilities: px-gutter, py-section, gap-stack, max-w-content…
+ * Utilities: px-gutter, py-section, gap-stack, gap-grid, max-w-content…
  */
 
 @theme {
@@ -14,6 +14,8 @@
   --spacing-section-sm: clamp(2.5rem, 1.75rem + 3vw, 5rem);
   /* Default vertical rhythm between blocks of content. */
   --spacing-stack: clamp(1.25rem, 1rem + 1vw, 2rem);
+  /* Gap of the 12-column grid (layout-grid). */
+  --spacing-grid: 1.5rem;
 
   /* Max widths (max-w-*). */
   --container-prose: 42rem;

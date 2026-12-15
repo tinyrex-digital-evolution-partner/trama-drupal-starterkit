@@ -9,6 +9,7 @@
 
 @import './base/typography.css';
 @import './base/elements.css';
+@import './base/layout.css';
 @import './base/rich-text.css';
 @import './base/media.css';
 
