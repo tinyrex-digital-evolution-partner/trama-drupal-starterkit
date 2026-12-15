@@ -2,7 +2,7 @@
 
 All notable changes to Trama. Generated themes record their source version in `generator: trama:<version>`; use this file to port fixes to them.
 
-## Unreleased
+## 1.1.0 — 2026-12-15
 
 ### Fixed
 - `Drupal.t()` and `Drupal.formatPlural()` strings were not found by Drupal's translation parser in the built JS: the minifier renamed the `Drupal` parameter and wrote strings as template literals. `minify.mangle.reserved: ['Drupal']` in `vite.config.js` and the `vite.drupal-strings.js` plugin (rewrites those string arguments as double-quoted strings after minification). Port: copy `vite.drupal-strings.js`, add the plugin and the `minify` option to `vite.config.js`, rebuild.

@@ -2,7 +2,7 @@ name: Trama
 type: theme
 description: 'Starterkit for Drupal CMS and Canvas: Single-Directory Components, Tailwind CSS v4, Vite, design tokens. Generate your own theme from it.'
 core_version_requirement: ^11.4
-version: 1.0.0
+version: 1.1.0
 base theme: false
 # Starterkit: hidden from Appearance, removed by the generator in generated themes.
 hidden: true

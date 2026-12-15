@@ -29,7 +29,7 @@ Trama is only needed while generating. Clone it into the site, generate your the
 
 ```bash
 # 1. Clone a tagged release into the site (from the project root).
-git clone --branch 1.0.0 --depth 1 https://github.com/tinyrex-digital-evolution-partner/trama-drupal-starterkit.git web/themes/custom/trama
+git clone --branch 1.1.0 --depth 1 https://github.com/tinyrex-digital-evolution-partner/trama-drupal-starterkit.git web/themes/custom/trama
 
 # 2. Build Trama once: the generator needs node_modules/ and dist/ to exist.
 (cd web/themes/custom/trama && npm install && npm run build)
@@ -49,7 +49,7 @@ With DDEV, prefix the commands with `ddev exec` (the generator runs inside the c
 
 Generated themes do not receive Trama updates automatically. Compare `generator: trama:<version>` in your info file with [CHANGELOG.md](CHANGELOG.md) and port the changes you need by hand. Improvements made in a generated theme that are generic belong in Trama: open a pull request here.
 
-The generator renames everything: `trama` becomes `mytheme` in file names, the PHP namespace, component includes (`mytheme:button`), the library names and the icon pack. It also removes `hidden: true` and records the source as `generator: trama:1.0.0`.
+The generator renames everything: `trama` becomes `mytheme` in file names, the PHP namespace, component includes (`mytheme:button`), the library names and the icon pack. It also removes `hidden: true` and records the source as `generator: trama:1.1.0`.
 
 ## Develop
 
