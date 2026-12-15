@@ -3,10 +3,13 @@
  * @file
  * Trama: block wrapper.
  *
- * `contained` (ThemeHooks::preprocessBlock): page chrome blocks on full-bleed
- * pages get the content container.
+ * From ThemeHooks::preprocessBlock():
+ * - `contained`: page chrome blocks on full-bleed pages get the content
+ *   container;
+ * - `hidden`: block not printed (page title on the front page).
  */
 #}
+{% if not hidden %}
 {%
   set classes = [
     'block',
@@ -27,3 +30,4 @@
     {{ content }}
   {% endblock %}
 </div>
+{% endif %}

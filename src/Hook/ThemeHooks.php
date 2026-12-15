@@ -10,6 +10,7 @@ use Drupal\Core\Extension\ThemeExtensionList;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Url;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -57,6 +58,7 @@ final class ThemeHooks {
     private readonly RequestStack $requestStack,
     private readonly ConfigFactoryInterface $configFactory,
     private readonly ModuleHandlerInterface $moduleHandler,
+    private readonly PathMatcherInterface $pathMatcher,
   ) {}
 
   /**
@@ -84,13 +86,40 @@ final class ThemeHooks {
   /**
    * Implements hook_preprocess_HOOK() for block templates.
    *
-   * On full-bleed pages, page chrome blocks (title, messages, tabs…) get the
-   * container classes (see block.html.twig).
+   * - contained: on full-bleed pages, page chrome blocks (title, messages,
+   *   tabs…) get the container classes (see block.html.twig).
+   * - hidden: the page title block is not printed on the front page.
    */
   #[Hook('preprocess_block')]
   public function preprocessBlock(array &$variables): void {
-    $variables['contained'] = in_array($variables['plugin_id'] ?? '', self::CONTAINED_BLOCKS, TRUE)
+    $plugin_id = $variables['plugin_id'] ?? '';
+    $variables['contained'] = in_array($plugin_id, self::CONTAINED_BLOCKS, TRUE)
       && $this->isFullBleed();
+
+    // The front page opens with its own heading (a hero in Canvas): the page
+    // title block would print a second h1 with the page name.
+    if ($plugin_id === 'page_title_block') {
+      $variables['#cache']['contexts'][] = 'url.path.is_front';
+      $variables['hidden'] = !empty($variables['hidden']) || $this->pathMatcher->isFrontPage();
+    }
+  }
+
+  /**
+   * Implements hook_theme_suggestions_HOOK_alter() for taxonomy terms.
+   *
+   * Core suggests templates per vocabulary and per term only; nodes also get
+   * them per view mode. Adds taxonomy-term--VIEW-MODE and
+   * taxonomy-term--VOCABULARY--VIEW-MODE, as for nodes.
+   */
+  #[Hook('theme_suggestions_taxonomy_term_alter')]
+  public function themeSuggestionsTaxonomyTermAlter(array &$suggestions, array $variables): void {
+    $term = $variables['elements']['#taxonomy_term'] ?? NULL;
+    $view_mode = strtr($variables['elements']['#view_mode'] ?? '', '.', '_');
+    if (!$term || $view_mode === '') {
+      return;
+    }
+    $suggestions[] = 'taxonomy_term__' . $view_mode;
+    $suggestions[] = 'taxonomy_term__' . $term->bundle() . '__' . $view_mode;
   }
 
   /**
